@@ -1,0 +1,10 @@
+* "Consensus calling via vcf2fq":#consensus-calling-via-vcf2fq
+* "Get a list of samples from a VCF":#list-samples
+
+***
+
+<a name="consensus-calling-via-vcf2fq">Consensus calling via vcf2fq</a>
+samtools mpileup -uf ref.fa aln.bam  | bcftools call -c | vcfutils.pl vcf2fq > cns.fq
+
+<a name="consensus-calling-via-vcf2fq">Get a list of samples from a VCF</a>
+bcftools query -l file.vcf.gz
