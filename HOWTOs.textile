@@ -1,10 +1,34 @@
+* "Variant calling via mpileup":#mpileup-calling
+* "Variant filtering":#variant-filtering
 * "Consensus calling via vcf2fq":#consensus-calling-via-vcf2fq
-* "Get a list of samples from a VCF":#list-samples
+* "Obtaining a list of samples from a VCF":#list-samples
+* "Querying a VCF":#querying-vcf
 
 ***
 
-<a name="consensus-calling-via-vcf2fq">Consensus calling via vcf2fq</a>
-samtools mpileup -uf ref.fa aln.bam  | bcftools call -c | vcfutils.pl vcf2fq > cns.fq
+<a name="mpileup-calling">Variant calling via mpileup</a>
+@samtools mpileup -uf ref.fa aln.bam  | bcftools call -mv -Oz > calls.vcf.gz@
 
-<a name="consensus-calling-via-vcf2fq">Get a list of samples from a VCF</a>
-bcftools query -l file.vcf.gz
+<a name="variant-filtering">Variant filtering</a>
+Variant filtering is an area of active development and is not easy. The annotations produced by variant callers provide only indirect hints about quality of the calls, an approach which worked for one dataset may not work for another. Nowadays most powerful seem machine learning approaches such as SVM (not implemented in bcftools), see an example of SVM filtering pipeline <a href="https://github.com/VertebrateResequencing/vr-codebase/blob/develop/scripts/run-filter">here</a>. 
+
+The least one can do is to apply fixed-threshold filtering. One can get a feel for typical distributions of annotations from a set of known good calls vs all calls. If you don't already have a <a href="https://github.com/VertebrateResequencing/vr-codebase/blob/develop/scripts/run-analyze-annots">pipeline for this</a>, use <a href="querying-vcf">bcftools query</a> to extract the annotations and plot manually. 
+
+A good measure of the callset quality is often ts/tv, the ratio of <a href="http://en.wikipedia.org/wiki/Transition_%28genetics%29">transitions and transversions</a>. Try the following command with different QUAL thresholds
+@bcftools filter -i'%QUAL>20' calls.vcf.gz | bcftools stats | grep TSTV@
+
+Another useful metrics is sequencing depth (DP bigger than twice the average depth indicates problematic regions and is often enriched for artefacts); the minimum number of high-quality non-reference reads (DV); proximity to indels (-g), etc. To give a concrete example, the following filter seemed to work quite well for one particular dataset (human data, exomes):
+@bcftools filter -sLowQual -g3 -G10
+puts -e'%QUAL<10 || (RPB<0.1 && %QUAL<15) || (AC<2 && %QUAL<15) || %MAX(DV)<=3 || %MAX(DV)/%MAX(DP)<=0.3'
+calls.vcf.gz@
+
+
+<a name="consensus-calling-via-vcf2fq">Consensus calling via vcf2fq</a>
+@samtools mpileup -uf ref.fa aln.bam  | bcftools call -c | vcfutils.pl vcf2fq > cns.fq@
+
+<a name="list-samples">Obtaining a list of samples from a VCF</a>
+@bcftools query -l file.vcf.gz@
+
+<a name="querying-vcf">Querying a VCF</a>
+Retrieve the CHROM, POS and FORMAT/GT field from a VCF, include only lines where ID column is annotated
+@bcftools query -i'%ID!="."' -f'%CHROM %POS[ %GT]\n' file.vcf.gz@
