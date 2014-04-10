@@ -6,10 +6,10 @@
 
 ***
 
-<a name="mpileup-calling">Variant calling via mpileup</a>
+<a name="mpileup-calling">*Variant calling via mpileup*</a>
 @samtools mpileup -uf ref.fa aln.bam  | bcftools call -mv -Oz > calls.vcf.gz@
 
-<a name="variant-filtering">Variant filtering</a>
+<a name="variant-filtering">*Variant filtering*</a>
 Variant filtering is an area of active development and is not easy. The annotations produced by variant callers provide only indirect hints about quality of the calls, an approach which worked for one dataset may not work for another. Nowadays most powerful seem machine learning approaches such as SVM (not implemented in bcftools), see an example of SVM filtering pipeline <a href="https://github.com/VertebrateResequencing/vr-codebase/blob/develop/scripts/run-filter">here</a>. 
 
 The least one can do is to apply fixed-threshold filtering. One can get a feel for typical distributions of annotations from a set of known good calls vs all calls. If you don't already have a <a href="https://github.com/VertebrateResequencing/vr-codebase/blob/develop/scripts/run-analyze-annots">pipeline for this</a>, use <a href="querying-vcf">bcftools query</a> to extract the annotations and plot manually. 
@@ -23,12 +23,12 @@ puts -e'%QUAL<10 || (RPB<0.1 && %QUAL<15) || (AC<2 && %QUAL<15) || %MAX(DV)<=3 |
 calls.vcf.gz@
 
 
-<a name="consensus-calling-via-vcf2fq">Consensus calling via vcf2fq</a>
+<a name="consensus-calling-via-vcf2fq">*Consensus calling via vcf2fq*</a>
 @samtools mpileup -uf ref.fa aln.bam  | bcftools call -c | vcfutils.pl vcf2fq > cns.fq@
 
-<a name="list-samples">Obtaining a list of samples from a VCF</a>
+<a name="list-samples">*Obtaining a list of samples from a VCF*</a>
 @bcftools query -l file.vcf.gz@
 
-<a name="querying-vcf">Querying a VCF</a>
+<a name="querying-vcf">*Querying a VCF*</a>
 Retrieve the CHROM, POS and FORMAT/GT field from a VCF, include only lines where ID column is annotated
 @bcftools query -i'%ID!="."' -f'%CHROM %POS[ %GT]\n' file.vcf.gz@
