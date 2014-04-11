@@ -1,3 +1,4 @@
+* "Installing samtools and bcftools":#install
 * "Variant calling via mpileup":#mpileup-calling
 * "Variant filtering":#variant-filtering
 * "Consensus calling via vcf2fq":#consensus-calling-via-vcf2fq
@@ -5,6 +6,15 @@
 * "Querying a VCF":#querying-vcf
 
 ***
+
+<a name="install">*Installing samtools and bcftools*</a>
+<pre><code>git clone --branch=bcftools+calling git://github.com/samtools/htslib.git
+git clone git://github.com/samtools/bcftools.git
+git clone git://github.com/samtools/samtools.git
+cd bcftools; make; cd ..
+cd samtools; make;
+</code></pre>
+
 
 <a name="mpileup-calling">*Variant calling via mpileup*</a>
 @samtools mpileup -uf ref.fa aln.bam  | bcftools call -mv -Oz > calls.vcf.gz@
@@ -18,10 +28,11 @@ A good measure of the callset quality is often ts/tv, the ratio of <a href="http
 @bcftools filter -i'%QUAL>20' calls.vcf.gz | bcftools stats | grep TSTV@
 
 Another useful metrics is sequencing depth (DP bigger than twice the average depth indicates problematic regions and is often enriched for artefacts); the minimum number of high-quality non-reference reads (DV); proximity to indels (-g), etc. To give a concrete example, the following filter seemed to work quite well for one particular dataset (human data, exomes):
-@bcftools filter -sLowQual -g3 -G10
-puts -e'%QUAL<10 || (RPB<0.1 && %QUAL<15) || (AC<2 && %QUAL<15) || %MAX(DV)<=3 || %MAX(DV)/%MAX(DP)<=0.3'
-calls.vcf.gz@
-
+<pre><code>
+bcftools filter -sLowQual -g3 -G10 \
+-e'%QUAL<10 || (RPB<0.1 && %QUAL<15) || (AC<2 && %QUAL<15) || %MAX(DV)<=3 || %MAX(DV)/%MAX(DP)<=0.3' \
+calls.vcf.gz
+</code></pre>
 
 <a name="consensus-calling-via-vcf2fq">*Consensus calling via vcf2fq*</a>
 @samtools mpileup -uf ref.fa aln.bam  | bcftools call -c | vcfutils.pl vcf2fq > cns.fq@
