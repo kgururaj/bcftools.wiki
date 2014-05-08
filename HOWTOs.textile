@@ -17,7 +17,9 @@ cd samtools; make;
 
 
 <a name="mpileup-calling">*Variant calling via mpileup*</a>
-@samtools mpileup -uf ref.fa aln.bam  | bcftools call -mv -Oz > calls.vcf.gz@
+@samtools mpileup -uf ref.fa aln.bam | bcftools call -mv -Oz > calls.vcf.gz@
+Note that the calling can be made more sensitive/restrictive by using different prior,
+the default is `bcftools call -P1e-3`. 
 
 <a name="variant-filtering">*Variant filtering*</a>
 Variant filtering is an area of active development and is not easy. The annotations produced by variant callers provide only indirect hints about quality of the calls, an approach which worked for one dataset may not work for another. Nowadays most powerful seem machine learning approaches such as SVM (not implemented in bcftools), see an example of SVM filtering pipeline <a href="https://github.com/VertebrateResequencing/vr-codebase/blob/develop/scripts/run-filter">here</a>. 
