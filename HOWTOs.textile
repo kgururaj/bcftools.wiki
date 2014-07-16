@@ -8,11 +8,12 @@
 ***
 
 <a name="install">*Installing samtools and bcftools*</a>
-<pre><code>git clone --branch=bcftools+calling git://github.com/samtools/htslib.git
-git clone git://github.com/samtools/bcftools.git
-git clone git://github.com/samtools/samtools.git
-cd bcftools; make; cd ..
-cd samtools; make;
+<pre><code>
+    git clone --branch=develop git://github.com/samtools/htslib.git
+    git clone --branch=develop git://github.com/samtools/bcftools.git
+    git clone --branch=develop git://github.com/samtools/samtools.git
+    cd bcftools; make
+    cd ../samtools; make 
 </code></pre>
 
 
