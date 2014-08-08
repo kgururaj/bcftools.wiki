@@ -4,6 +4,7 @@
 * "Consensus calling via vcf2fq":#consensus-calling-via-vcf2fq
 * "Obtaining the list (or number) of samples from a VCF":#list-samples
 * "Querying a VCF":#querying-vcf
+* "Add contig or missing INFO/FORMAT lines to a header":#add-header-lines
 
 ***
 
@@ -48,3 +49,8 @@ To get the number of samples:
 <a name="querying-vcf">*Querying a VCF*</a>
 Retrieve the CHROM, POS and FORMAT/GT field from a VCF, include only lines where ID column is annotated
 @bcftools query -i'%ID!="."' -f'%CHROM %POS[ %GT]\n' file.vcf.gz@
+
+<a name="add-header-lines">*Add contig or missing INFO/FORMAT lines to a header*</a>
+Some bcftools commands complain if there are missing contig, INFO or FORMAT lines in the header of your VCF. One way to add them is using <code>bcftools annotate</code>. Make a file with the header lines to be appended, then
+@bcftools annotate -h header_lines.txt file.vcf.gz@
+This will append the lines to your header. It will not replace or edit IDs that already exist.
