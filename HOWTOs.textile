@@ -5,6 +5,7 @@
 * "Obtaining the list (or number) of samples from a VCF":#list-samples
 * "Querying a VCF":#querying-vcf
 * "Add contig or missing INFO/FORMAT lines to a header":#add-header-lines
+* "Add INFO tags from a BED file":#annotate-from-bed
 
 ***
 
@@ -54,3 +55,19 @@ Retrieve the CHROM, POS and FORMAT/GT field from a VCF, include only lines where
 Some bcftools commands complain if there are missing contig, INFO or FORMAT lines in the header of your VCF. One way to add them is using <code>bcftools annotate</code>. Make a file with the header lines to be appended, then
 @bcftools annotate -h header_lines.txt file.vcf.gz@
 This will append the lines to your header. It will not replace or edit IDs that already exist.
+
+<a name="annotate-from-bed">*Add INFO tags from a BED file*</a>
+Suppose we want to create new INFO tags FOO and BAR, say FOO are strings
+and BAR are integers. Create a BED file <tt>annots.bed</tt> which contains:
+@1 752566 752567 FooValue1 12345@
+@1 752721 752722 FooValue2 67890@
+
+Now we need to tell bcftools how is FOO and BAR defined. Create a header file
+<tt>annots.hdr</tt> which contains:
+@##INFO=<ID=FOO,Number=1,Type=String,Description="Some description">@
+@##INFO=<ID=BAR,Number=1,Type=Integer,Description="Some description">@
+
+Finally index the BED file and let bcftools do its job:
+@bgzip annots.bed@
+@tabix -p bed annots.bed.gz@
+@bcftools -a annots.bed.gz -h annots.hdr -c CHROM,FROM,TO,FOO,BAR in.vcf.gz@
