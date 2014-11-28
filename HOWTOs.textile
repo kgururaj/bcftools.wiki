@@ -61,6 +61,7 @@ Suppose we want to create new INFO tags FOO and BAR, say FOO are strings
 and BAR are integers. Create a BED file <tt>annots.bed</tt> which contains:
 @1 752566 752567 FooValue1 12345@
 @1 752721 752722 FooValue2 67890@
+(Note that the same chromosome naming convention must be used in both BED and VCF file.)
 
 Now we need to tell bcftools how is FOO and BAR defined. Create a header file
 <tt>annots.hdr</tt> which contains:
