@@ -1,7 +1,7 @@
 * "Installing samtools and bcftools":#install
 * "Variant calling via mpileup":#mpileup-calling
 * "Variant filtering":#variant-filtering
-* "Consensus calling via vcf2fq":#consensus-calling-via-vcf2fq
+* "Consensus calling":#consensus-calling
 * "Obtaining the list (or number) of samples from a VCF":#list-samples
 * "Querying a VCF":#querying-vcf
 * "Add contig or missing INFO/FORMAT lines to a header":#add-header-lines
@@ -38,8 +38,14 @@ Another useful metrics is sequencing depth (DP bigger than twice the average dep
 calls.vcf.gz
 </code></pre>
 
-<a name="consensus-calling-via-vcf2fq">*Consensus calling via vcf2fq*</a>
+<a name="consensus-calling">*Consensus calling*</a>
+* via <tt>vcf2fq</tt>:
 @samtools mpileup -uf ref.fa aln.bam  | bcftools call -c | vcfutils.pl vcf2fq > cns.fq@
+
+* via <tt>bcftools consensus</tt>:
+@samtools mpileup -uf ref.fa aln.bam  | bcftools call -mv -Oz -o calls.vcf.gz@
+@tabix calls.vcf.gz@
+@cat ref.fa | bcftools consensus calls.vcf.gz > cns.fa@
 
 <a name="list-samples">*Obtaining the list (or number) of samples from a VCF*</a>
 To get the list of samples: 
