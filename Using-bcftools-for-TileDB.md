@@ -1,6 +1,8 @@
 ## Compiling
 You need a relatively new compiler. I have been testing it with gcc-4.9.1.
 
+You need SQLite3 headers to compile bcftools.
+
 Dependency: [htslib](https://github.com/kgururaj/htslib)
 
     git clone https://github.com/kgururaj/htslib
@@ -21,7 +23,7 @@ Your directory structure (under directory _dir_) should look like this:
     shell: make -j 8
 
 ## Prep work
-You should have the SQLite file setup with the tables created. Make sure that the SQLite file is located on a local hard drive (and not on a shared filesystem like NFS/Lustre etc since file locking does not always work well on those system).
+You should have the SQLite file setup with the tables created. Make sure that the SQLite file is located on a local hard drive (and not on a shared filesystem like NFS/Lustre etc since file locking does not always work well on those file-systems).
 
     sqlite3 samples_and_fields.sqlite
     sqlite>CREATE TABLE contig_names ( contig_name VARCHAR(250) UNIQUE on conflict fail, contig_idx INTEGER PRIMARY KEY, contig_length bigint, contig_offset bigint UNIQUE on conflict fail);
