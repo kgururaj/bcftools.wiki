@@ -21,7 +21,7 @@ Your directory structure (under directory _dir_) should look like this:
     make -j 8
 
 ## Prep work
-You should have the sqlite file setup with the tables created
+You should have the SQLite file setup with the tables created
 
     sqlite3 samples_and_fields.sqlite
     sqlite>CREATE TABLE contig_names ( contig_name VARCHAR(250) UNIQUE on conflict fail, contig_idx INTEGER PRIMARY KEY, contig_length bigint, contig_offset bigint UNIQUE on conflict fail);
@@ -30,6 +30,25 @@ You should have the sqlite file setup with the tables created
 
 ## Running
 
-    ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  --tiledb-override-sample-name=HG01530 -o test_outputs/t0.csv test_inputs/t0.vcf
+    ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  \
+        -o test_outputs/t0.csv test_inputs/t0.vcf
 * -O t : output file for TileDB
+* --sqlite=samples_and_fields.sqlite : Path to SQLite file
 * --tiledb-output-format=csv_v1 : Output CSV in a format compatible with newest version of TileDB. Other options include _v0_, _bin\_v1_. However, _bin\_v1_ has not been tested yet.
+* -o test.csv : Output file name. If this option is not provided, write to stdout.
+
+The tool can accept vcf, bcf and zipped files (decompressed on the fly) as input.
+
+## Controlling the output
+
+### Sample name
+By default, bcftools gets the sample name from the VCF header. See the last line of the header (just before the variants start) - you should see something similar to:
+
+    #CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  HG00141
+
+The last fields after FORMAT shows the sample names in the VCF file. However, since Broad wants to name its samples differently, I provide a command line argument to override the sample name. For example:
+
+    ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  \
+        -o test_outputs/t0.csv --tiledb-override-sample-name=HG01530 test_inputs/t0.vcf
+
+Note that to use this override, the input VCF must have EXACTLY 1 sample - multiple samples not allowed.
