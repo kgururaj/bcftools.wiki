@@ -50,12 +50,12 @@ By default, bcftools gets the sample name from the VCF header. See the last line
 
     #CHROM  POS     ID      REF     ALT     QUAL    FILTER  INFO    FORMAT  HG00141
 
-The last fields after FORMAT shows the sample names in the VCF file. However, since Broad wants to name its samples differently, I provide a command line argument to override the sample name. For example:
+The last fields after FORMAT show the sample names in the VCF file. However, since the Broad team wants to name its samples differently, I provide a command line argument to override the sample name. For example:
 
     ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  \
         -o test_outputs/t0.csv --tiledb-override-sample-name=HG01530 test_inputs/t0.vcf
 
-Note that to use this override, the input VCF must have EXACTLY ONE sample - multiple samples per VCF not allowed with the override argument.
+Note that to use this override, the input VCF must have EXACTLY ONE sample - multiple samples per VCF are NOT allowed with the override argument.
 
 ### Consistent SQLite samples numbering across nodes.
 SQLite does not work at all in multi-node systems. So, the recommended way is to update the SQLite tables sequentially per node and then copy the final file to all nodes.
