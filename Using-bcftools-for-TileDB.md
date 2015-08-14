@@ -13,12 +13,12 @@ Checkout the correct branch of bcftools:
 
 Your directory structure (under directory _dir_) should look like this:
 
-    cd dir
-    ls
+    shell: cd dir
+    shell: ls
     htslib/
     bcftools/
-    cd bcftools
-    make -j 8
+    shell: cd bcftools
+    shell: make -j 8
 
 ## Prep work
 You should have the SQLite file setup with the tables created. Make sure that the SQLite file is located on a local hard drive (and not on a shared filesystem like NFS/Lustre etc since file locking does not always work well on those system).
