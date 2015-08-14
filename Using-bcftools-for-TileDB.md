@@ -21,7 +21,7 @@ Your directory structure (under directory _dir_) should look like this:
     make -j 8
 
 ## Prep work
-You should have the SQLite file setup with the tables created
+You should have the SQLite file setup with the tables created. Make sure that the SQLite file is located on a local hard drive (and not on a shared filesystem like NFS/Lustre etc since file locking does not always work well on those system).
 
     sqlite3 samples_and_fields.sqlite
     sqlite>CREATE TABLE contig_names ( contig_name VARCHAR(250) UNIQUE on conflict fail, contig_idx INTEGER PRIMARY KEY, contig_length bigint, contig_offset bigint UNIQUE on conflict fail);
@@ -51,4 +51,12 @@ The last fields after FORMAT shows the sample names in the VCF file. However, si
     ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  \
         -o test_outputs/t0.csv --tiledb-override-sample-name=HG01530 test_inputs/t0.vcf
 
-Note that to use this override, the input VCF must have EXACTLY 1 sample - multiple samples not allowed.
+Note that to use this override, the input VCF must have EXACTLY ONE sample - multiple samples per VCF not allowed with the override argument.
+
+### Consistent SQLite samples numbering across nodes.
+SQLite does not work at all in multi-node systems. So, the recommended way is to update the SQLite tables sequentially per node and then copy the final file to all nodes.
+
+    ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  \
+        --header-only --tiledb-override-sample-name=HG01530 test_inputs/t0.vcf
+
+Run the above command for every VCF file sequentially - only the header will be accessed and the SQLite tables will be updated, if necessary. Once you have run this on all samples (across multiple nodes), synchronize the final SQLite file among all nodes. From then on, the SQLite file is never updated.
