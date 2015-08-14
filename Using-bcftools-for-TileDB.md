@@ -1,7 +1,9 @@
 ## Compiling
 You need a relatively new compiler. I have been testing it with gcc-4.9.1.
 
-You need SQLite3 headers to compile bcftools.
+You need SQLite3 headers to compile bcftools. In CentOS-6, this is a package called sqlite-devel.
+
+    yum provides *include/sqlite3.h
 
 Dependency: [htslib](https://github.com/kgururaj/htslib)
 
