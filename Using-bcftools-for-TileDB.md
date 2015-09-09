@@ -71,4 +71,6 @@ To limit the number of cells scanned by the left sweep operation within a TileDB
 * END value set to -1
 * All other fields are NULL/empty
 
-To control the number of anchor cells inserted, use the parameter --tiledb-anchor-interval=\<integer\>. Smaller this value, greater the number of anchor cells inserted. For the 1000genome VCFs, using 100K for the value of the anchor interval adds an overhead of around 1.2%. Using 10K, the overhead is around 17%.
+To control the number of anchor cells inserted, use the parameter --tiledb-anchor-interval=\<integer\>. Smaller this value, greater the number of anchor cells inserted.
+
+For the 1000genome VCFs, using 100K for the value of the anchor interval adds an overhead of around 1.2%. Using 10K, the overhead is around 17%.
