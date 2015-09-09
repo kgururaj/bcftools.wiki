@@ -57,10 +57,18 @@ The last fields after FORMAT show the sample names in the VCF file. However, sin
 
 Note that to use this override, the input VCF must have EXACTLY ONE sample - multiple samples per VCF are NOT allowed with the override argument.
 
-### Consistent SQLite samples numbering across nodes.
+### Consistent SQLite samples numbering across nodes
 SQLite does not work at all in multi-node systems. So, the recommended way is to update the SQLite tables sequentially per node and then copy the final file to all nodes.
 
     ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  \
         --header-only --tiledb-override-sample-name=HG01530 test_inputs/t0.vcf
 
 Run the above command for every VCF file sequentially - only the header will be accessed and the SQLite tables will be updated, if necessary. Once you have run this on all samples (across multiple nodes), synchronize the final SQLite file among all nodes. From then on, the SQLite file is never updated.
+
+### Inserting anchor cells into the CSV file
+To limit the number of cells scanned by the left sweep operation within a TileDB query, anchor cells need to be inserted into the array. One quick way of inserting anchor cells is to produce CSV files with anchor cells. Anchor cells have the following characteristics:
+* Correct co-ordinates - row and column idx
+* END value set to -1
+* All other fields are NULL/empty
+
+To control the number of anchor cells inserted, use the parameter --tiledb-anchor-interval=\<integer\>. Smaller this value, greater the number of anchor cells inserted.
