@@ -76,5 +76,11 @@ To control the number of anchor cells inserted, use the parameter --tiledb-ancho
 For the 1000genome VCFs, using 100K for the value of the anchor interval adds an overhead of around 1.2%. Using 10K, the overhead is around 17%.
 
 ### Diffing two VCF/BCF files
-    ./bcftools diff <gold.vcf> <test.vcf>
+    ./bcftools diff -t <threshold> <gold.vcf> <test.vcf>
+The threshold implies that 2 floating point values are considered equal if:
+
+    (relative_error < th || absolute_error < th)
+
+With a threshold of 0.01, the diff succeeds when comparing against the VCF produced by GATK's CombineGVCFS program.
+
 Note that the tool assumes that the chromosome ordering in the two files is the same. If not, it will produce a whole bunch of diff messages (even though the files may be identical in all other respects).
