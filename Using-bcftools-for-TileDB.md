@@ -35,10 +35,12 @@ You should have the SQLite file setup with the tables created. Make sure that th
 ## Running
 
     ./bcftools view -O t --sqlite=samples_and_fields.sqlite --tiledb-output-format=csv_v1  \
+        [--tiledb-treat-deletions-as-intervals] \
         -o test_outputs/t0.csv test_inputs/t0.vcf
 * -O t : output file for TileDB
 * --sqlite=samples_and_fields.sqlite : Path to SQLite file
 * --tiledb-output-format=csv_v1 : Output CSV in a format compatible with newest version of TileDB. Other options include _v0_, _bin\_v1_. However, _bin\_v1_ has not been tested yet.
+* --treat-deletions-as-intervals : Deletions are treated as intervals, i.e, they have an END value greater than the begin position. The length of the interval is equal to the length of the reference in the VCF record.
 * -o test.csv : Output file name. If this option is not provided, write to stdout.
 
 The tool can accept vcf, bcf and zipped files (decompressed on the fly) as input.
