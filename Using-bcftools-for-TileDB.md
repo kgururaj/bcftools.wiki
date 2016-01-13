@@ -8,7 +8,7 @@ You need SQLite3 headers to compile bcftools. In CentOS-6, this is a package cal
 Dependency: [htslib](https://github.com/kgururaj/htslib)
 
     git clone https://github.com/kgururaj/htslib
-    cd into htslib
+    cd htslib
     git checkout intel_fixes
 
 Checkout the correct branch of bcftools:
