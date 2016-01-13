@@ -14,6 +14,7 @@ Dependency: [htslib](https://github.com/kgururaj/htslib)
 Checkout the correct branch of bcftools:
 
     git clone https://github.com/kgururaj/bcftools
+    cd bcftools
     git checkout intel_fixes
 
 Your directory structure (under directory _dir_) should look like this:
